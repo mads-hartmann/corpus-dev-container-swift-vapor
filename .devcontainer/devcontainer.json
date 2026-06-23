@@ -1,0 +1,14 @@
+{
+	"name": "Swift Vapor",
+	"build": {
+		"context": ".",
+		"dockerfile": "Dockerfile"
+	},
+	"forwardPorts": [3000],
+	"portsAttributes": {
+		"3000": {
+			"label": "Vapor App",
+			"onAutoForward": "notify"
+		}
+	}
+}

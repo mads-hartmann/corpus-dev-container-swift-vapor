@@ -1,0 +1,34 @@
+tasks:
+  installDeps:
+    name: Install dependencies
+    description: Resolve Swift package dependencies for the Vapor app.
+    command: |
+      swift package resolve
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+
+  build:
+    name: Build
+    description: Compile the Vapor app.
+    command: |
+      swift build
+    triggeredBy:
+      - manual
+    dependsOn:
+      - installDeps
+
+services:
+  vapor-app:
+    name: Vapor App
+    description: Run the Vapor web server.
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
+    commands:
+      start: |
+        ona environment port open 3000 --dont-wait --admission creator_only --name "Vapor App"
+        swift run App
+      ready: |
+        curl -sf http://localhost:3000/healthz
