@@ -1,0 +1,31 @@
+tasks:
+  installDependencies:
+    name: Install dependencies
+    description: Resolve Swift Package Manager dependencies.
+    command: swift package resolve
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+
+  build:
+    name: Build
+    description: Build the Vapor application.
+    command: swift build -j 2
+    triggeredBy:
+      - manual
+    dependsOn:
+      - installDependencies
+
+services:
+  vapor:
+    name: Vapor app
+    description: Run the Swift Vapor development server.
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
+    commands:
+      start: |
+        ona environment port open 3000 --admission creator_only --name "Vapor app"
+        PORT=3000 swift run App
+      ready: bash -c 'exec 3<>/dev/tcp/localhost/3000'

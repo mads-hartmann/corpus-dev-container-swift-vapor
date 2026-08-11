@@ -1,0 +1,11 @@
+{
+  "name": "Swift Vapor",
+  "image": "swift:6.0-noble",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Vapor app",
+      "onAutoForward": "notify"
+    }
+  }
+}
