@@ -1,0 +1,7 @@
+{
+  "name": "Swift Vapor",
+  "build": {
+    "context": ".",
+    "dockerfile": "Dockerfile"
+  }
+}
