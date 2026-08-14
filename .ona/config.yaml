@@ -1,0 +1,28 @@
+tasks:
+  install-dependencies:
+    name: Install dependencies
+    command: swift package resolve
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+  build:
+    name: Build application
+    command: swift build
+    dependsOn:
+      - install-dependencies
+    triggeredBy:
+      - manual
+
+services:
+  vapor:
+    name: Vapor app
+    description: Development server for the Swift Vapor application
+    commands:
+      start: |
+        ona environment port open 3000 --admission creator_only --name "Vapor app"
+        exec swift run App
+      ready: curl -fsS http://localhost:3000/healthz
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
